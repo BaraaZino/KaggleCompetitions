@@ -1,0 +1,11 @@
+# Kaggle notebook dependencies (Kaggle images already provide Python and PyTorch).
+numpy
+pandas
+Pillow
+matplotlib
+scikit-learn
+torch
+torchvision
+albumentations
+opencv-python-headless
+tqdm

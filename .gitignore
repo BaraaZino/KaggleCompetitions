@@ -1,0 +1,10 @@
+# Generated training and submission artifacts
+*.bin
+*.pt
+*.pth
+submission.csv
+
+# Local notebook/runtime files
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
