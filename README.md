@@ -4,9 +4,9 @@ This repository contains a Kaggle-ready Mask R-CNN solution for the **KAUST vs K
 
 ## Notebook
 
-Open the maintained notebook here: [SoorySolutionComp3.ipynb](./SoorySolutionComp3.ipynb)
+[Open the notebook](./SoorySolutionComp3.ipynb)
 
-The filename is intentionally preserved so existing links to the notebook continue to work.
+For a local run, install the [dependencies](requirements.txt) with `python -m pip install -r requirements.txt` in a Jupyter environment. Set `CELL_DATA_DIR` to the folder containing `train.csv`, `train/` and `test/`.
 
 ## What the notebook does
 
@@ -20,7 +20,7 @@ The filename is intentionally preserved so existing links to the notebook contin
 ## Running on Kaggle
 
 1. Add the competition dataset to a Kaggle notebook.
-2. Attach any checkpoint dataset you want to use for inference.
+2. Enable a GPU and allow the pretrained weights to download, or use a runtime with cached weights.
 3. Run the notebook cells from top to bottom. The default paths expect:
 
    ```text
@@ -38,13 +38,8 @@ The notebook is designed for a CUDA runtime. CPU execution is supported by the d
 
 `train.csv` must contain one row per instance with `id` (image filename without `.png`) and `annotation` (a 1-indexed, space-separated RLE string). The submission has the columns `idx`, `id`, and `annotation`; images without a prediction are represented by `-1`.
 
-## Reproducibility and maintenance notes
+## Checkpoints and validation
 
-- The random seed is fixed to `2025`.
-- The validation split is performed at image level with a fixed seed.
-- Keep the notebook's output checkpoints outside Git; model binaries can be hundreds of megabytes.
-- If Albumentations or torchvision changes its API, update the imports and model-construction cell together. In particular, newer torchvision releases prefer the `weights=` argument over the deprecated `pretrained=` argument.
+Training saves a model after each epoch. Inference uses the epoch with the lowest validation loss from the current run. To use an existing model, set `MODEL_CHECKPOINT` to its path before the inference cell. Use only compatible Mask R-CNN state dictionaries.
 
-## License
-
-No license has been declared for this repository. Treat the notebook as an educational/competition artifact unless the author adds explicit licensing terms.
+The split uses unique image IDs with seed 2025. The original validation fraction is 0.5%, so a small number of images can strongly affect model selection. Adjust `PCT_IMAGES_VALIDATION` in the configuration cell for larger validation runs.
